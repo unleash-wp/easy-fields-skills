@@ -12,18 +12,18 @@ Every field is `'name' => array( 'type' => ..., 'label' => ..., ... )`. All type
 | `true_false` | `true` or `false` | `message` | `ToggleControl` |
 | `select`, `radio`, `button_group` | the value; `'html' => true` gives the escaped label | `choices` (`value => label`, or a function that returns it), `multiple` (select) | `SelectControl`; `FormTokenField` for `multiple`; `radio`: `RadioControl`; `button_group`: `ToggleGroupControl` |
 | `checkbox` | list of values; `'html' => true` gives the escaped labels joined by `, ` | `choices` | `CheckboxControl` |
-| `image` | `id`, `url`, `alt`, `width`, `height` or `null`; `'html' => true` gives the escaped `img` | `size`, `mime_types`, `alt_required` | `MediaUpload` and `MediaReplaceFlow` of `@wordpress/block-editor`, `Button` |
-| `file` | `id`, `url`, `filename`, `mime` or `null` | `mime_types` | `MediaUpload` of `@wordpress/block-editor`, `Card`, `Button` |
-| `link` | the URL or `null`; `'format' => 'array'` gives `url`, `title`, `target`; `'html' => true` gives the escaped link | `'with_title' => true` keeps text, new tab; `'appearance' => 'button'` | `LinkControl` of `@wordpress/block-editor`, `Popover` |
-| `color` | CSS color or `null`; `'html' => true` gives it escaped | | the color control of `@wordpress/block-editor` in a `Dropdown` |
+| `image` | `id`, `url`, `alt`, `width`, `height` or `null`; `'html' => true` gives the escaped `img` | `size`, `mime_types`, `alt_required` | `MediaUpload` and `MediaReplaceFlow` of the block editor, `Button` |
+| `file` | `id`, `url`, `filename`, `mime` or `null` | `mime_types` | `MediaUpload` of the block editor, `Card`, `Button` |
+| `link` | the URL or `null`; `'format' => 'array'` gives `url`, `title`, `target`; `'html' => true` gives the escaped link | `'with_title' => true` keeps text, new tab; `'appearance' => 'button'` | `LinkControl` of the block editor, `Popover` |
+| `color` | CSS color or `null`; `'html' => true` gives it escaped | | the color control of the block editor in a `Dropdown` |
 | `date_picker`, `date_time_picker`, `time_picker` | `Y-m-d`, `Y-m-d H:i:s`, `H:i:s` or `null` | | `DatePicker`, `DateTimePicker`, `TimePicker` in a `Dropdown` |
 | `oembed` | the address, `''` when empty; `'html' => true` gives the embed, print it with `wp_kses( ..., easy_fields_printed_html() )` | `width`, `height` | `TextControl` with a preview |
 | `email`, `url`, `tel` | value or `null`; `'html' => true` gives a finished link with its text escaped, `''` when empty, print it with `wp_kses_post()`; `tel` with `'format' => 'number'` gives the number for your own `tel:` link | | `TextControl` |
 | `tab`, `accordion`, `message` | nothing, they group later fields | `label`, `message` | `TabPanel`, `PanelBody` for `accordion`, `Text` for `message` |
 
-Components come from `@wordpress/components` unless another package is named. A block with only `string`, `integer`, `number` and `boolean` fields is drawn by WordPress itself; inside Easy Fields' panels, and always when the block sets an `edit_mode` other than `sidebar`, those four use `TextControl`, `NumberControl` or `RangeControl`, and `ToggleControl`.
+Components come from the component library of WordPress, on the page `wp.components`, unless the table says "of the block editor", `wp.blockEditor`. A block with only `string`, `integer`, `number` and `boolean` fields is drawn by WordPress itself; inside Easy Fields' panels, and always when the block sets an `edit_mode` other than `sidebar`, those four use `TextControl`, `NumberControl` or `RangeControl`, and `ToggleControl`.
 
-**A control of your own** (a custom type, see [functions.md](functions.md)): build it from `@wordpress/components`. Rebuild no input, button or popover that WordPress has.
+**A control of your own** (a custom type, see [functions.md](functions.md)): build it from `wp.components`. Rebuild no input, button or popover that WordPress has.
 
 ## `string`
 

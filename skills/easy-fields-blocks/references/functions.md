@@ -21,7 +21,7 @@ All functions exist from `plugins_loaded` on. Wrap calls in themes in `function_
 - A type that throws: `null`, with a notice. The page stays.
 - Values are clean, not escaped, unless `html` is set. `true_false` and `boolean` give `''` with `html`. Dates and times give `null` with `html` when empty.
 - Hook: any render, or templates after `init`.
-- Common mistake: printing a value without escaping. `wp easy-fields check` reports it in `render.php`.
+- Common mistake: printing a value without escaping. The check of Easy Fields reports it in `render.php`.
 
 ```php
 $title = (string) easy_fields_get( 'title', $block );
@@ -90,15 +90,15 @@ Action: `unleashwp_fields_loaded` with the library version.
 
 ## JavaScript
 
-Editor only. Script handle `unleashwp-fields`; make your script depend on it.
+Editor only. Script handle `unleashwp-fields`; make your script depend on it. The script adds the object `unleashwp.fields` to the global object of the page. The first four rows are its functions.
 
 | API | Use |
 |---|---|
-| `window.unleashwp.fields.register( name, Component, { toolbar } )` | the control of a custom type. Returns `false` if the name is taken |
-| `window.unleashwp.fields.get( name )` | a registered control |
+| `register( name, Component, { toolbar } )` | the control of a custom type. Returns `false` if the name is taken |
+| `get( name )` | a registered control |
+| `Control( props )` | draw a field in your own block; props `type`, `value`, `onChange`, `label`, `help`, `options` |
+| `ToolbarButton( props )` | the toolbar variant of a type, or `null` |
 | `wp.hooks.addFilter( 'unleashwp.fields.component', ns, ( Component, name ) => ... )` | wrap the control of a type |
-| `window.unleashwp.fields.Control( props )` | draw a field in your own block; props `type`, `value`, `onChange`, `label`, `help`, `options` |
-| `window.unleashwp.fields.ToolbarButton( props )` | the toolbar variant of a type, or `null` |
 | handle `unleashwp-fields-controls` | depend on it in a JavaScript block to load every type's control; add it only if `wp_script_is( 'unleashwp-fields-controls', 'registered' )` |
 
 A control gets `data`, `field` (`id`, `label`, `type`, `options`) and `onChange( { [ field.id ]: value } )`. Registering a type in PHP:
@@ -121,7 +121,7 @@ add_filter(
 
 Register the script `acme-stars` on `init` with `unleashwp-fields` as a dependency. A `check`, `schema`, `get` or `accepts` callable is optional.
 
-If a type has its own `get`, Easy Fields does not escape for it. When `$args['html']` is `true`, `get` must return escaped HTML: `esc_html()` for text, `wp_kses_post()` for HTML. The same goes for `unleashwp_fields_value`: it runs last. `wp easy-fields check` cannot see this mistake.
+If a type has its own `get`, Easy Fields does not escape for it. When `$args['html']` is `true`, `get` must return escaped HTML: `esc_html()` for text, `wp_kses_post()` for HTML. The same goes for `unleashwp_fields_value`: it runs last. The check of Easy Fields cannot see this mistake.
 
 ## Post fields in your own JavaScript
 
@@ -134,5 +134,7 @@ setMeta( { ...meta, acme_subtitle: 'New' } );
 
 ## Command line
 
-- `wp easy-fields check [<path>...]` definitions and `render.php`; `--content [--post=<ids>]` stored values; `--format=json`. Exit 0 clean, 1 problems, 2 wrong call.
-- `wp easy-fields render <block> --attributes=<json>` the HTML of a block.
+The plugin adds a command named `easy-fields` to WP-CLI. Its built-in help shows how to call it.
+
+- `check` reads definitions and `render.php`, of all folders or of the paths you name. With the option `content` it reads stored values, with `post` only those of some posts. The option `format` gives JSON. It ends with 0 when clean, 1 with problems, 2 after a wrong call.
+- `render` prints the HTML of a block. The option `attributes` takes its values as JSON.

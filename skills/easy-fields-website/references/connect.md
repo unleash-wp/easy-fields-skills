@@ -1,13 +1,13 @@
 # Connect the assistant to a WordPress site
 
-The user sets up the connection, in WordPress and in the settings of their app. You explain and answer questions, one step per message. Do not install or start anything for it, and do not write or change the settings of the app.
+The user sets up the connection, in WordPress and in the settings of their app. You explain and answer questions, one step per message. Do not add or start anything for it, and do not write or change the settings of the app.
 
-The steps for each kind of site are in the help of UnleashWP: https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start. The page is for the user. Do not open it yourself and do not follow it: what you need is here.
+The steps for each kind of site are in the [help of UnleashWP](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start). The page is for the user. Do not open it yourself and do not follow it: what you need is here.
 
 ## What they need
 
 - WordPress 7.2 or newer and PHP 8.1 or newer
-- The plugins **Easy Fields** and **MCP Adapter** (by WordPress.org), both active. The user downloads Easy Fields from https://www.unleash-wp.com/en/plugins/easy-fields/, never from another website
+- The plugins **Easy Fields** and **MCP Adapter** (by WordPress.org), both active. The user gets Easy Fields from [our website](https://www.unleash-wp.com/en/plugins/easy-fields/), never from another website
 - A desktop app or coding assistant that can connect to MCP servers. The web versions of Claude and ChatGPT cannot sign in to the site with an Application Password
 - Best: a test copy of the site
 

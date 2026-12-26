@@ -69,7 +69,7 @@ Put `<!-- wp:acme/contact /-->` into `parts/footer.html`.
 
 ## Starter content
 
-Fill a page from code with `easy_fields_update_option()`, not with `update_option()`: it checks and stores the value as the page does. The page and its fields must be registered in the same request, so run it after `init`, for example with `wp eval-file seed.php`. Only on a local or test copy. Look at the stored value first, it has no revisions, and replace one that is filled only after a yes:
+Fill a page from code with `easy_fields_update_option()`, not with `update_option()`: it checks and stores the value as the page does. The page and its fields must be registered in the same request, so run it after `init`, for example from a PHP file that WP-CLI runs once. Only on a local or test copy. Look at the stored value first, it has no revisions, and replace one that is filled only after a yes:
 
 ```php
 <?php

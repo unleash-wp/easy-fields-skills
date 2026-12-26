@@ -2,7 +2,7 @@
 
 Values live in post content (block fields), post meta (post fields) and options (options pages). A definition decides what is read and what the editor writes back. A careless change does not touch the database at once, it loses the value at the next save.
 
-**Before a risky change:** say what can be lost, ask for a yes, and ask for a current backup (database). Run `wp easy-fields check --content` before and after; it only reads. It names stored values a definition no longer accepts, and block values no field defines. It skips blocks whose fields are all plain `string`, `integer`, `number` or `boolean`. A clean result says nothing about them, search the post content for the old name.
+**Before a risky change:** say what can be lost, ask for a yes, and ask for a current backup (database). Run the check of Easy Fields with its option `content` before and after; it only reads. It names stored values a definition no longer accepts, and block values no field defines. It skips blocks whose fields are all plain `string`, `integer`, `number` or `boolean`. A clean result says nothing about them, search the post content for the old name.
 
 ## What happens to a stored value
 
@@ -28,10 +28,10 @@ Post fields and options differ from block fields: the old row stays in the datab
 
 ## Recipes
 
-1. **Rename.** Do not. Change the `label` instead. If the name must change, keep the old field, add the new one, and read `new ?: old` in the render. Move values with a reviewed one-off script on a copy of the site, then remove the old field only after `check --content` is clean and, for a block with only plain fields, a search of the post content no longer finds the old name.
+1. **Rename.** Do not. Change the `label` instead. If the name must change, keep the old field, add the new one, and read `new ?: old` in the render. Move values with a reviewed one-off script on a copy of the site, then remove the old field only after the check with `content` is clean and, for a block with only plain fields, a search of the post content no longer finds the old name.
 2. **Remove.** Take it out of the output first and leave the definition in place. Remove the definition only when the user says the values may go.
 3. **Change the type.** Add a new field under a new name. Keep the old one and fall back to it until editors have filled the new one.
-4. **Remove a choice or tighten a limit.** Keep the old choice, or first change the stored values, then remove it. `check --content` lists who still holds it, except in blocks with only plain fields: search those.
+4. **Remove a choice or tighten a limit.** Keep the old choice, or first change the stored values, then remove it. The check with `content` lists who still holds it, except in blocks with only plain fields: search those.
 
 ## Without Easy Fields
 

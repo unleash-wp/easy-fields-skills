@@ -8,14 +8,14 @@ A block can also be a folder. It registers itself, so it needs no `block.json` a
 ```
 
 - Put it in the active theme (a child theme wins). For a plugin add the folder: `add_filter( 'easy_fields_block_folders', fn( $dirs ) => array_merge( $dirs, array( __DIR__ . '/blocks' ) ) );`
-- Every folder directly in `blocks/` needs a `block.php`. Without one `wp easy-fields check` reports `folder_missing_file` and ends with 1. What several blocks share, and the files of blocks you register yourself, stand elsewhere, such as in `assets/` or `inc/`.
+- Every folder directly in `blocks/` needs a `block.php`. Without one the check of Easy Fields reports `folder_missing_file` and ends with 1. What several blocks share, and the files of blocks you register yourself, stand elsewhere, such as in `assets/` or `inc/`.
 - Set `name` (`acme/card`), else the namespace is the parent theme's folder.
 - `return` the array last: not in both branches of an `if`, no function after it. Else nothing loads.
 - Do not set `autoRegister`: Easy Fields does.
 - CSS of one block: `'style' => 'file:./style.css'`.
 - Do not register the same name with your own `register_block_type()` too: one of the two is refused.
 - Without Easy Fields a folder block shows nothing and keeps its values.
-- Check with `wp easy-fields check wp-content/themes/<theme>/blocks/<slug>`.
+- Run the check of Easy Fields with the path of the block folder, see "Check before you are done" in [SKILL.md](../SKILL.md).
 
 ## Examples
 

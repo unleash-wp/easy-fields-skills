@@ -16,7 +16,7 @@ A theme without a dark style or a bold font stays without one. Say that in the p
 
 ## With access to the theme files
 
-On a local or test copy only. Read the active theme first (`easy-fields/describe-site`). A theme of the user's own gets the changes in its files. An installed theme gets a child theme, here of Twenty Twenty-Five:
+On a local or test copy only. Read the active theme first (`easy-fields/describe-site`). A theme of the user's own gets the changes in its files. A theme from someone else gets a child theme, here of Twenty Twenty-Five:
 
 ```
 wp-content/themes/<slug>/style.css

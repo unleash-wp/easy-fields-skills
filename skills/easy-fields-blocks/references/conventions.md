@@ -153,11 +153,12 @@ A block gets a color field when editors are meant to choose its background, such
 Copy the folder to another theme and the block works there, in the colors and type of that theme.
 
 - Everything the block needs is in its folder: `block.php`, `render.php`, `style.css`, `view.js` if it moves, and the `.scss` source beside its `.css` if the project uses Sass. Name the files in `block.php`: `'style' => 'file:./style.css'`, `'view_script_module' => 'file:./view.js'`.
-- **Only `block.php` reads `file:` paths.** With your own `register_block_type( 'acme/card', array( ... ) )` WordPress ignores them without a word. There register the files on `init` before the block and pass their names. The files of the block still stand together in one folder, but outside `blocks/`, such as `inc/card/`: in `blocks/` a folder without `block.php` is an error for `wp easy-fields check`. `view.asset.php` is not read on this way, so name the import yourself:
+- **Only `block.php` reads `file:` paths.** With your own `register_block_type( 'acme/card', array( ... ) )` WordPress ignores them without a word. There register the files on `init` before the block and pass their names. The files of the block still stand together in one folder, but outside `blocks/`, such as `inc/card/`: in `blocks/` a folder without `block.php` is an error for the check of Easy Fields. `view.asset.php` is not read on this way, so name the imported module yourself, here the one of the Interactivity API. WordPress lists its ID in `wp-includes/script-modules.php`, look it up there:
 
   ```php
   wp_register_style( 'acme-card', get_theme_file_uri( 'inc/card/style.css' ), array(), '1.0.0' );
-  wp_register_script_module( 'acme/card', get_theme_file_uri( 'inc/card/view.js' ), array( '@wordpress/interactivity' ), '1.0.0' );
+  // Write the ID of the module in place of $interactivity.
+  wp_register_script_module( 'acme/card', get_theme_file_uri( 'inc/card/view.js' ), array( $interactivity ), '1.0.0' );
   ```
 
   And in the args of the block:
@@ -168,13 +169,7 @@ Copy the folder to another theme and the block works there, in the colors and ty
   ```
 
 - Never put the CSS or JavaScript of a block into the files of the theme. The theme holds only what every page needs: presets, base styles, header and footer.
-- Movement and state on the page use the Interactivity API of WordPress: `'supports' => array( 'interactivity' => true )` and `data-wp-*` attributes in `render.php`. `view.js` imports `@wordpress/interactivity`; without a build step name that import in `view.asset.php` beside it, or the browser does not find it:
-
-  ```php
-  <?php return array( 'dependencies' => array( '@wordpress/interactivity' ), 'version' => '1.0.0' );
-  ```
-
-  Raise `version` with every change of `view.js`, or browsers keep the old file. The outer element names the store, without it every other `data-wp-*` does nothing:
+- Movement and state on the page use the Interactivity API of WordPress: `'supports' => array( 'interactivity' => true )` and `data-wp-*` attributes in `render.php`. `view.js` imports the script module of this API by its ID, which stands in `wp-includes/script-modules.php`. Without a build step a file `view.asset.php` beside it has to return an array with two keys: `dependencies`, a list with the ID of that module, and `version`. Without this file the browser does not find the module. Raise `version` with every change of `view.js`, or browsers keep the old file. The outer element names the store, without it every other `data-wp-*` does nothing:
 
   ```html
   <div data-wp-interactive="acme/card" data-wp-context='{"open":false}'>
@@ -184,7 +179,7 @@ Copy the folder to another theme and the block works there, in the colors and ty
   ```
 
   ```js
-  import { store, getContext } from '@wordpress/interactivity';
+  // Not complete yet: the first line of the file has to import store and getContext by the ID of the module.
   store( 'acme/card', { actions: { toggle() { const context = getContext(); context.open = ! context.open; } } } );
   ```
 
