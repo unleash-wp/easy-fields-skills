@@ -7,109 +7,69 @@ Choosing an icon in a field needs Easy SVG Pro, a paid plugin. Without it the sa
 ## Look first
 
 1. Is Easy SVG Pro active? Look under **Plugins** or ask WP-CLI. It needs the free Easy SVG beside it.
-2. Are its switches on? Three belong together: **Manage icons** of the free Easy SVG, which is the main switch, **Collections** for icon sets from folders, and **PHP-only blocks** for the icon field. With one of them off, editors get a plain list and no message says why. See "Switches" below.
+2. Are its switches on? Two belong together: **Manage icons** of the free Easy SVG, which is the main switch, and **PHP-only blocks** for the icon field. With one of them off, editors get a plain list and no message says why. See "Switches" below.
 3. Ask the site, do not guess: call `easy-fields/list-field-types` with `{ "fields": [ "active" ] }`. The picker shows when `icon` is in the list without `"active": false`. In PHP it is `apply_filters( 'unleashwp_fields_types', array() )['icon']['active'] ?? false`.
-4. Does the project have a folder of icons already? Use it. Keep its names: content stores `set/name`, and a renamed icon disappears from every page.
+4. Does the project have icons already, such as the starter themes Shaderbit and Kerbit? Then stay with the way it uses, add new drawings the same way and do not build a second set. Keep the names: content stores `set/name`, and a renamed icon disappears from every page.
 
-## Files
+## The drawings
 
-```text
-assets/icons/
-  the manifest, a JSON file
-  one SVG file for each icon
-```
+One SVG file for each icon in the folder `assets/drawings` of the theme. The file name without its ending is the name of the icon, such as `phone` or `clock`: lowercase letters, digits and hyphens. Do not use the folder `assets/icons` for this set: Easy SVG Pro reads that one by itself, and editors would see every icon twice.
 
-The JSON file has the name `manifest`. For a drawing the file name without its ending is the name of the icon, such as `phone` or `clock`. Easy SVG Pro reads `assets/icons` of the active theme and its child theme by itself. Only use drawings the project may use, and note their license in the manifest. Open each file before you add it: no `<script>`, no `<foreignObject>`, no attribute that starts with `on`, no address outside the file. Anyone can open the file directly, and a script in it would run on the domain of the website.
+- Only use drawings the project may use, and write their license in a comment above the list in PHP.
+- WordPress keeps only `path`, `polygon`, `rect` and `circle` inside the `<svg>`. Everything else, such as `line`, `polyline`, `ellipse` or a gradient, disappears without a message. Draw it as a `path`.
+- Open each file before you add it: no `<script>`, no `<foreignObject>`, no attribute that starts with `on`, no address outside the file. Anyone can open the file directly, and a script in it would run on the domain of the website.
 
-Its content is one object with these keys:
+## Register the set
 
-| Key | Value |
-|---|---|
-| `slug` | the name of the set, here `acme` |
-| `label` | the name people see, here `Acme` |
-| `icons` | an object: the name of each file without its ending, and for each an object with its `label`, such as `phone` with the label `Phone` |
-| `license` | the license of the drawings as text, if you know it |
-
-`slug` is required here. Without it Easy SVG Pro calls the set `theme`, and with the registration below the site offers every icon twice.
-
-Name every file in the manifest. Easy SVG Pro also offers a file the manifest does not name, but the registration below does not know it, and the icon is gone on a site without Easy SVG Pro.
-
-Only files directly in the folder count, a folder inside it is not read. For a second set, name its folder with the filter below and give it a manifest with a `slug` of its own.
-
-In a plugin, name the folder to Easy SVG Pro:
-
-```php
-function acme_icon_folder( $folders ) {
-	$folders[] = plugin_dir_path( __FILE__ ) . 'icons/acme';
-
-	return $folders;
-}
-add_filter( 'easy_svg_pro_source_dirs', 'acme_icon_folder' );
-```
-
-## Register the set, with or without Easy SVG Pro
-
-Easy SVG Pro hands its sets to WordPress on `init`, priority 11. Come after it and add only what is missing, icon by icon. Do not stop when the set exists: after Easy SVG Pro was switched off, the free Easy SVG keeps the set alive with some of its icons only. Both ways give the same names, so patterns and content never need to know which one ran.
+The theme gives its set to WordPress. Easy SVG Pro offers every set WordPress knows, so the picker finds it, and without Easy SVG Pro the same icons still show. Keep names and labels in this one place.
 
 ```php
 <?php
-/** The set as described in the manifest, the only JSON file of the folder and the one place for names and labels. */
-function acme_icon_set() {
-	static $set = null;
-
-	if ( null === $set ) {
-		$files = glob( get_theme_file_path( 'assets/icons' ) . '/*.json' );
-		$set   = $files ? (array) wp_json_file_decode( $files[0], array( 'associative' => true ) ) : array();
-	}
-
-	return $set + array( 'slug' => 'acme', 'label' => 'Acme', 'icons' => array() );
+/** Name of the file and label for people. Drawings: our own. */
+function acme_icons() {
+	return array(
+		'phone' => 'Phone',
+		'clock' => 'Clock',
+	);
 }
 
-/** Easy SVG Pro registers the folder on priority 11. Without it the theme does. */
 function acme_register_icons() {
-	$set = acme_icon_set();
-
 	if ( ! function_exists( 'wp_register_icon_collection' ) ) {
 		return;
 	}
 
-	if ( ! WP_Icon_Collections_Registry::get_instance()->is_registered( $set['slug'] ) ) {
-		wp_register_icon_collection( $set['slug'], array( 'label' => $set['label'] ) );
-	}
+	wp_register_icon_collection( 'acme', array( 'label' => 'Acme' ) );
 
-	foreach ( $set['icons'] as $name => $icon ) {
-		if ( WP_Icons_Registry::get_instance()->is_registered( $set['slug'] . '/' . $name ) ) {
-			continue;
-		}
-
+	foreach ( acme_icons() as $name => $label ) {
 		wp_register_icon(
-			$set['slug'] . '/' . $name,
+			'acme/' . $name,
 			array(
-				'label'     => $icon['label'],
-				'file_path' => get_theme_file_path( 'assets/icons/' . $name . '.svg' ),
+				'label'     => $label,
+				'file_path' => get_theme_file_path( 'assets/drawings/' . $name . '.svg' ),
 			)
 		);
 	}
 }
-add_action( 'init', 'acme_register_icons', 20 );
+add_action( 'init', 'acme_register_icons' );
 
 /** The picker of Easy SVG Pro, or a list of the same icons. Both store "acme/phone". */
 function acme_icon_field() {
-	$set   = acme_icon_set();
 	$types = apply_filters( 'unleashwp_fields_types', array() );
 
 	if ( ! empty( $types['icon']['active'] ) ) {
-		return array( 'type' => 'icon', 'label' => 'Icon', 'collections' => array( $set['slug'] ) );
+		return array( 'type' => 'icon', 'label' => 'Icon', 'collections' => array( 'acme' ) );
 	}
 
 	$choices = array();
-	foreach ( $set['icons'] as $name => $icon ) {
-		$choices[ $set['slug'] . '/' . $name ] = $icon['label'];
+	foreach ( acme_icons() as $name => $label ) {
+		$choices[ 'acme/' . $name ] = $label;
 	}
 
 	return array( 'type' => 'select', 'label' => 'Icon', 'choices' => $choices, 'allow_null' => true );
 }
 ```
+
+In a plugin the path is `plugin_dir_path( __FILE__ ) . 'assets/drawings/' . $name . '.svg'`, seen from the main file of the plugin.
 
 ## Use it in a block
 
@@ -172,17 +132,16 @@ add_action( 'init', 'acme_register_features', 20 );
 
 A theme or plugin never changes the settings of another plugin, and neither do you. Ask the user to switch these on in Easy SVG:
 
-- **Manage icons**, the icon manager, under **Settings → General**
-- **Collections** and **PHP-only blocks**, under **Settings → Features**. **WP-CLI** in the same place is for your check below
+- **Manage icons**, under **Settings → General**
+- **PHP-only blocks**, under **Settings → Features**
 
-If one of them cannot be changed there, the configuration of the site fixes it. Tell the user. Never write a license key anywhere, the user enters it.
+If one of them cannot be changed there, the site has fixed it. Tell the user. Never write a license key anywhere, the user enters it.
 
 ## Check
 
-1. With its feature **WP-CLI** on, Easy SVG Pro adds the command `easy-svg` to WP-CLI. Its part `icons` lists the icons and their problems.
+1. Every file in the folder is in the list, and every entry in the list has its file. `wp_get_icon( 'acme/phone' )` returns the drawing for each of them, and no shape is missing in it.
 2. In the editor, with your own eyes: the field shows the icon with Change and Remove, not a list. Change opens the library, your set is offered once, every line drawing looks like a line drawing. Choose another icon, save, reload, look at the page.
 3. Deactivate Easy SVG Pro on the local copy: every icon is still there, and the field is a list.
-4. A new or changed file shows up after up to a minute, because Easy SVG Pro remembers what is in the folder. Wait before you look for a mistake.
-5. The debug log of WordPress has no "Icon is already registered". If it has, the registration runs before priority 11 or skips the question whether the icon exists.
+4. The debug log of WordPress has no "Icon is already registered" and no "Icon file is missing or unreadable".
 
-More for the user to read: [Ship icons from a theme or plugin](https://support.unleash-wp.com/en/api/easy-svg-pro/tutorials/ship-icons-from-a-theme-or-plugin).
+For the user: Easy SVG Pro can do more with icons in a project, see [Ship icons from a theme or plugin](https://support.unleash-wp.com/en/api/easy-svg-pro/tutorials/ship-icons-from-a-theme-or-plugin).

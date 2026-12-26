@@ -85,7 +85,7 @@ No site plan? A theme with a name of its own still has it. The theme is not acti
 | Fields of the special content | `inc/projects.php` in the plugin | `inc/dish-fields.php`, `inc/venue-fields.php` |
 | Distances and frames that sections share | `objects/*.scss` in the plugin | `src/scss/objects/*.scss` |
 | A new pattern | `patterns/<name>.php` in the plugin and a line in its `inc/patterns.php` | `patterns/<name>.php` |
-| Icons | `assets/icons/` in the plugin | `assets/icons/` |
+| Icons, one file each | `assets/icons/` in the plugin | `assets/icons/` |
 
 On a website the plugin of Shaderbit is in `wp-content/plugins/shaderbit-dev-blocks`, in its repository inside the theme. A new folder in `blocks/` registers itself in both themes. Business data, texts and pictures are no files: they are changed in the admin menu and on the page.
 
