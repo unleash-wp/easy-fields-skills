@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "easy-fields",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "Build WordPress blocks and whole websites with the Easy Fields plugin: real blocks, checked fields, pages the owner can edit without AI.",
   "author": {
     "name": "UnleashWP",
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Easy Fields",
         "shortDescription": "WordPress blocks and websites",
-        "longDescription": "Easy Fields is a WordPress plugin for blocks with real fields. These skills teach the assistant to use it.\n\nSite owners describe the website they need. The assistant asks for the facts, shows a plan and builds the pages as drafts from WordPress blocks. The owner looks at them and publishes. This needs a connection to the WordPress site, which the user sets up with a help page.\n\nDevelopers get blocks, post fields and options pages in PHP, with the right field types, escaped output and a check at the end. This needs access to the files of a theme.\n\nFor a whole website from nothing, the skills also know the starter themes Shaderbit and Kerbit. They add no theme and no plugin without a yes.\n\nThe site needs a current version of WordPress and PHP and the plugin Easy Fields. The skills are text files. They collect no data.",
+        "longDescription": "Easy Fields is a WordPress plugin for blocks with real fields. These skills teach the assistant to use it.\n\nSite owners describe the website they need. The assistant asks for the facts, shows a plan and builds the pages as drafts from WordPress blocks. The owner looks at them and publishes. This needs a connection to the WordPress site, which the user makes with a help page.\n\nDevelopers get blocks, post fields and options pages in PHP, with the right field types, escaped output and a check at the end. This needs access to the files of a theme.\n\nFor a whole website from nothing, the skills also know the starter themes Shaderbit and Kerbit. They add no theme and no plugin without a yes.\n\nThe site needs a current version of WordPress and PHP and the plugin Easy Fields. The skills are text files. They collect no data.",
         "developerName": "UnleashWP",
         "category": "Developer Tools",
         "capabilities": [

@@ -16,7 +16,7 @@ Write in the user's language, in plain words. Say "page", "menu", "start page", 
 
 Look first: call `easy-fields/describe-site` and `easy-fields/list-blocks`. The order of all calls, with an example of each, is in [references/abilities.md](references/abilities.md).
 
-No `easy-fields/` abilities? Read [references/connect.md](references/connect.md) and explain to the user how they set up the connection, also for a website on their own computer. Build nothing until it works.
+No `easy-fields/` abilities? Read [references/connect.md](references/connect.md) and explain to the user what the connection needs, also for a website on their own computer. Build nothing until it works.
 
 | The site | What you do |
 |---|---|

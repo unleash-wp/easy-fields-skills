@@ -165,7 +165,7 @@ A block theme of its own, without a parent, has the same files without the `Temp
 }
 ```
 
-The user activates the theme under **Appearance → Themes**. Activate it yourself only on a local website and after a yes. A `theme.json` setting the user changed under Styles wins over the file.
+The user switches to the theme. Do it yourself only on a local website and after a yes. A `theme.json` setting the user changed under Styles wins over the file.
 
 ## Before you show the site
 

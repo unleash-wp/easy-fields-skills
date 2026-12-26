@@ -7,7 +7,7 @@ Choosing an icon in a field needs Easy SVG Pro, a paid plugin. Without it the sa
 ## Look first
 
 1. Is Easy SVG Pro active? Look under **Plugins** or ask WP-CLI. It needs the free Easy SVG beside it.
-2. Are its switches on? Three belong together: `icons` (the icon manager of the free Easy SVG, the main switch), `sets` (icon sets from folders) and `icon_field_blocks` (the icon field for blocks in PHP). With one of them off, editors get a plain list and no message says why. See "Switches" below.
+2. Are its switches on? Three belong together: **Manage icons** of the free Easy SVG, which is the main switch, **Collections** for icon sets from folders, and **PHP-only blocks** for the icon field. With one of them off, editors get a plain list and no message says why. See "Switches" below.
 3. Ask the site, do not guess: call `easy-fields/list-field-types` with `{ "fields": [ "active" ] }`. The picker shows when `icon` is in the list without `"active": false`. In PHP it is `apply_filters( 'unleashwp_fields_types', array() )['icon']['active'] ?? false`.
 4. Does the project have a folder of icons already? Use it. Keep its names: content stores `set/name`, and a renamed icon disappears from every page.
 
@@ -21,17 +21,14 @@ assets/icons/
 
 The JSON file has the name `manifest`. For a drawing the file name without its ending is the name of the icon, such as `phone` or `clock`. Easy SVG Pro reads `assets/icons` of the active theme and its child theme by itself. Only use drawings the project may use, and note their license in the manifest. Open each file before you add it: no `<script>`, no `<foreignObject>`, no attribute that starts with `on`, no address outside the file. Anyone can open the file directly, and a script in it would run on the domain of the website.
 
-```json
-{
-  "version": 1,
-  "slug": "acme",
-  "label": "Acme",
-  "icons": {
-    "phone": { "label": "Phone" },
-    "clock": { "label": "Opening hours" }
-  }
-}
-```
+Its content is one object with these keys:
+
+| Key | Value |
+|---|---|
+| `slug` | the name of the set, here `acme` |
+| `label` | the name people see, here `Acme` |
+| `icons` | an object: the name of each file without its ending, and for each an object with its `label`, such as `phone` with the label `Phone` |
+| `license` | the license of the drawings as text, if you know it |
 
 `slug` is required here. Without it Easy SVG Pro calls the set `theme`, and with the registration below the site offers every icon twice.
 
@@ -173,17 +170,16 @@ add_action( 'init', 'acme_register_features', 20 );
 
 ## Switches
 
-A theme or plugin never changes settings of another plugin. On a site you build for the user, ask first, then put this file into `wp-content/easy-svg-pro.json`:
+A theme or plugin never changes the settings of another plugin, and neither do you. Ask the user to switch these on in Easy SVG:
 
-```json
-{ "features": { "icons": true, "sets": true, "icon_field_blocks": true, "cli": true } }
-```
+- **Manage icons**, the icon manager, under **Settings → General**
+- **Collections** and **PHP-only blocks**, under **Settings → Features**. **WP-CLI** in the same place is for your check below
 
-If the file exists, add the keys and keep the rest. The switches then show as fixed in the settings of Easy SVG. Without the file: Easy SVG, Settings, Features, or the setup profile "Developer". Never write a license key anywhere, the user enters it.
+If one of them cannot be changed there, the configuration of the site fixes it. Tell the user. Never write a license key anywhere, the user enters it.
 
 ## Check
 
-1. With `cli` on, Easy SVG Pro adds the command `easy-svg` to WP-CLI. Its part `icons` lists the icons and their problems.
+1. With its feature **WP-CLI** on, Easy SVG Pro adds the command `easy-svg` to WP-CLI. Its part `icons` lists the icons and their problems.
 2. In the editor, with your own eyes: the field shows the icon with Change and Remove, not a list. Change opens the library, your set is offered once, every line drawing looks like a line drawing. Choose another icon, save, reload, look at the page.
 3. Deactivate Easy SVG Pro on the local copy: every icon is still there, and the field is a list.
 4. A new or changed file shows up after up to a minute, because Easy SVG Pro remembers what is in the folder. Wait before you look for a mistake.

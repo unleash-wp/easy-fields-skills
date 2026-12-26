@@ -2,19 +2,13 @@
 
 Describe the website you want. Your AI assistant builds it in WordPress with [Easy Fields](https://www.unleash-wp.com/en/plugins/easy-fields/), and you can change every text and picture later in the editor, without AI and without code.
 
-It is tested with Claude Code and Codex, and there are setup steps for GitHub Copilot and Cursor. It is free.
+It is tested with Claude Code and Codex. It is free.
 
-## Start in three steps
+## Start here
 
-**1. Get a WordPress test site.** A local one is enough, for example with [WordPress Studio](https://developer.wordpress.com/studio/). Use a current version of WordPress.
+The skills work with our plugin Easy Fields on a WordPress test site. Our [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start) leads you through all of it.
 
-**2. Add the Easy Fields plugin.** Get it from [our website](https://www.unleash-wp.com/en/plugins/easy-fields/), then upload and activate it under **Plugins → Add Plugin**.
-
-**3. Teach your assistant.** Add these skills to it. Our [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start) has the one line for Claude Code and the steps for Codex, Copilot, VS Code and Cursor. For ChatGPT see the [setup page](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/setup.md).
-
-Now open the folder of your test site in your assistant and tell it what you want.
-
-For a whole website the assistant also connects to your site. That needs the plugin MCP Adapter. You set up the connection with our [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start), and the assistant answers your questions. For single blocks in your own theme it needs no connection, only the files.
+Then tell your assistant what you want. For a whole website it needs a connection to your site, which the quick start explains too. For single blocks in your own theme it only needs the files.
 
 **Which model?** For a whole website or a landing page in Claude Code we recommend the current Claude Opus. With another model, look more closely at the design before you go on.
 
@@ -106,11 +100,11 @@ There is no build step. Easy Fields can also hold other blocks inside your block
 Add an image and a link to my existing block. Do not rebuild it, and keep what is in my posts.
 ```
 
-More: [setup and other assistants](https://github.com/unleash-wp/easy-fields-skills/blob/main/docs/setup.md), [handbook](https://support.unleash-wp.com/en/guides/easy-fields/build-blocks), [reference](https://support.unleash-wp.com/en/api/easy-fields/overview).
+More: [handbook](https://support.unleash-wp.com/en/guides/easy-fields/build-blocks), [reference](https://support.unleash-wp.com/en/api/easy-fields/overview).
 
 ## Stuck?
 
-Ask your assistant: "Which skills do you have for Easy Fields?" It should name two. If it does not, add the plugin again and restart the assistant.
+Ask your assistant: "Which skills do you have for Easy Fields?" It should name two. If it does not, look at the [quick start](https://support.unleash-wp.com/en/guides/easy-fields/ai-quick-start).
 
 For everything else there is the [handbook](https://support.unleash-wp.com/en/guides/easy-fields/introduction), and [we are happy to help](https://www.unleash-wp.com/en/contact/?topic=support).
 

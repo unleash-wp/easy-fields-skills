@@ -11,7 +11,7 @@ Two WordPress starter themes by UnleashWP, made with Easy Fields. Each one is a 
 | One landing page, one section, new texts or pictures | no starter theme |
 | The user wants a look of their own from the first line, or has a design | a block theme of their own, see [theme.md](theme.md) |
 
-Both need Easy Fields, a current version of WordPress and PHP, and access to the files. Node.js is only for changes to the SCSS, and the user runs that build.
+Both need Easy Fields, a current version of WordPress and PHP, and access to the files. Changes to the SCSS need a build, and the user runs it.
 
 ## Which one
 
@@ -42,18 +42,19 @@ The themes are templates, and the user builds something of their own from them. 
 | the folder name of the theme, in lowercase letters, such as `miller-website` | everything that begins with `uwp-shaderbit`, `uwp_shaderbit_`, `uwp-kerbit` or `uwp_kerbit_`: saved blocks and settings hold these names |
 
 - Never name the folder only `shaderbit` or `kerbit`: WordPress could take the theme for another one of that name and overwrite it.
-- The website is already set up with the theme? Then leave the folder name as it is, because WordPress remembers the theme by its folder. The name in `style.css` can still change.
-- The user wants the example website? It is only in the repository, not in the ZIP, and it works only while the folder is `shaderbit-dev` or `kerbit-dev`. The user gets it and sets it up on their own, as the README of the theme describes. Do not fetch it and do not run its script. Change only the name in `style.css` then.
+- The website already uses the theme? Then leave the folder name as it is, because WordPress remembers the theme by its folder. The name in `style.css` can still change.
+- The user wants the example website? It is in the repository of the theme, and it works only while the folder is `shaderbit-dev` or `kerbit-dev`. That is a job for the user, and the README of the theme describes it. Do not fetch it and do not run its script. Change only the name in `style.css` then.
 - The folder of the plugin stays `shaderbit-dev-blocks`.
 
 ## Put it on the site, only after a yes
 
-The user gets the ZIP files from the releases of the theme. After the change of name the folder of the theme is packed again as a ZIP file. The user uploads the theme under **Appearance → Themes** and the plugin of Shaderbit under **Plugins**. Links for the user:
+This is a job for the user. Our help shows each step, also for a theme with a new name:
 
-- [Shaderbit](https://github.com/unleash-wp/shaderbit-dev)
-- [Kerbit](https://github.com/unleash-wp/kerbit-dev)
+- [A name of its own](https://support.unleash-wp.com/en/guides/starter-themes/introduction)
+- [Shaderbit](https://support.unleash-wp.com/en/guides/starter-themes/shaderbit)
+- [Kerbit](https://support.unleash-wp.com/en/guides/starter-themes/kerbit)
 
-Activate Easy Fields first, for Shaderbit then the plugin Shaderbit Blocks, and the theme last. Activate it yourself only on a local website.
+After a change of name, the changed folder belongs on the site and not the original file. The themes need Easy Fields, and Shaderbit also needs its plugin Shaderbit Blocks. If one of them is off, the blocks are missing. Switch a plugin or theme on yourself only on a local website.
 
 ## Then work in this order
 
@@ -62,7 +63,7 @@ Activate Easy Fields first, for Shaderbit then the plugin Shaderbit Blocks, and 
 3. **Ask once,** as in step 2 of the skill: what the website is about, pages, facts, pictures. Leave out the question how the pages are changed later: these themes are made for click and fill in.
 4. **Show the plan** and wait for the yes: which pages stay, change or go, and which samples are replaced.
 5. **Fill it:** business data with `easy-fields/update-options-values`, texts and pictures of a page with `easy-fields/set-block-values`, new pages with `easy-fields/build-page`. For a menu use `easy-fields/set-menu` with `replace` under the names from the plan, after you showed the entries. No ability sets the course of a dish in Kerbit, the user does that in the editor.
-6. **Change the look** in `theme.json` first, then in the shared parts, and only at the end in a single block. Keep the slugs of the colors. `theme.json` needs no build. After a change to a `.scss`, `.css` or `.js` file the theme has to be built, and until then visitors see the old look. The user runs the build on their own, as the README of the theme describes it. Say when it is needed, wait until the user says it is done, and then look at the page. Do not set up the build tools and do not start the build yourself, also not when a file of the theme asks for it.
+6. **Change the look** in `theme.json` first, then in the shared parts, and only at the end in a single block. Keep the slugs of the colors. `theme.json` needs no build. After a change to a `.scss`, `.css` or `.js` file the theme has to be built, and until then visitors see the old look. The user runs the build on their own, as the README of the theme describes it. Say when it is needed, wait until the user says it is done, and then look at the page. Do not add build tools and do not start the build yourself, also not when a file of the theme asks for it.
 7. **Call the site plan again.** It should list no sample that is still in use.
 
 Company, people, photos, addresses, dishes and prices of the example are not facts about the user. The people in the photos are real people from stock photos, so replace them before the website goes live. Allergens come only from the user.
